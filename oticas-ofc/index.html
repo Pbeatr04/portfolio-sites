@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Conserto de óculos | Ótica Meridiano</title>
+    <meta
+      name="description"
+      content="Veja o que está incluso em cada conserto de óculos, quanto custa, quanto tempo leva e qual a garantia. Peça seu orçamento pelo WhatsApp."
+    />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;700&display=swap"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <aside class="demo-banner" role="note">
+      Demonstração de layout — marca, dados, preços e contatos são ilustrativos.
+    </aside>
+    <nav class="nav" aria-label="Principal">
+      <div class="wrap">
+        <a class="brand" href="#topo" aria-label="Ótica Meridiano">
+          <img src="logo-meridiano.png" alt="Ótica Meridiano" />
+        </a>
+        <ul>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#manutencao">Manutenção</a></li>
+          <li><a href="#antes">Antes de trazer</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <header class="hero" id="topo">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="kicker">Conserto de óculos</p>
+          <h1>Veja o que está incluso, quanto custa e quanto tempo leva.</h1>
+          <p class="lead">
+            Cada conserto tem preço, tempo e garantia à vista. Marque o que o seu
+            óculos precisa e peça o orçamento pelo WhatsApp, já com a foto.
+          </p>
+          <a class="btn" href="#servicos">Escolher o conserto</a>
+        </div>
+        <figure class="hero-media">
+          <img
+            src="hero-demonstracao.png"
+            alt="Armação de óculos tortoise demonstrada por um profissional"
+          />
+        </figure>
+      </div>
+    </header>
+
+    <main>
+      <section id="servicos">
+        <div class="wrap">
+          <h2>Serviços de conserto</h2>
+          <p class="sub">
+            Marque os serviços que você acha que precisa. A avaliação final é
+            feita com o óculos na mão.
+          </p>
+          <div class="list" id="serviceList"></div>
+          <div class="summary" id="summary" aria-live="polite">
+            <div>
+              <p class="sum-title" id="sumTitle">Nenhum serviço marcado</p>
+              <p class="sum-note" id="sumNote">
+                Você pode pedir o orçamento mesmo sem marcar nada.
+              </p>
+            </div>
+            <a class="btn" id="quoteBtn" href="#"
+              >Pedir orçamento no WhatsApp</a
+            >
+          </div>
+          <p class="fine" id="warrantyNote"></p>
+        </div>
+      </section>
+
+      <section class="alt" id="manutencao">
+        <div class="wrap">
+          <h2>Por que fazer manutenção</h2>
+          <div class="cards">
+            <div>
+              <h3>Parafuso frouxo</h3>
+              <p>
+                Aos poucos, o parafuso da haste vai afrouxando. Se ninguém
+                aperta, ele cai, e o óculos pode ficar inutilizável na hora
+                errada.
+              </p>
+            </div>
+            <div>
+              <h3>Armação desalinhada</h3>
+              <p>
+                Sentar em cima ou guardar sem estojo empena a armação. Ela passa
+                a apertar, escorregar ou ficar torta, e a lente trabalha fora da
+                posição.
+              </p>
+            </div>
+            <div>
+              <h3>Revisão evita gasto maior</h3>
+              <p>
+                Um ajuste simples feito cedo costuma custar menos do que uma
+                peça quebrada depois.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="antes">
+        <div class="wrap two">
+          <div>
+            <h2>Antes de trazer seu óculos</h2>
+            <p>
+              Nem toda armação aceita todo tipo de conserto. Algumas armações de
+              material mais frágil podem não suportar solda ou desempenamento.
+              Por isso avaliamos antes de começar e avisamos o que dá para fazer
+              e o que não dá.
+            </p>
+            <p>
+              Quando a armação não aguenta o reparo, indicamos uma alternativa
+              mais resistente, sem compromisso.
+            </p>
+          </div>
+          <div class="note">
+            <img
+              class="note-image"
+              src="oculos-resistentes.png"
+              alt="Mulher usando armação de óculos resistente"
+            />
+            <h3>Armações mais resistentes</h3>
+            <p>
+              Se o seu óculos quebra com frequência, vale conhecer modelos
+              feitos para durar mais. Chame no WhatsApp e veja as opções da
+              loja.
+            </p>
+            <a class="link" id="framesLink" href="#"
+              >Ver armações no WhatsApp</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <section class="alt" id="contato">
+        <div class="wrap cols">
+          <div>
+            <h3>Endereço</h3>
+            <p id="addressText"></p>
+          </div>
+          <div>
+            <h3>Horário</h3>
+            <p id="hoursText"></p>
+          </div>
+          <div>
+            <h3>WhatsApp</h3>
+            <p><a id="waLink" href="#">Chamar agora</a></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p>
+          © <span id="year">2026</span>
+          <span data-text="name">Ótica Meridiano</span>. Página de demonstração.
+        </p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

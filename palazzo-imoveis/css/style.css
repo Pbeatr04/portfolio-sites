@@ -1,0 +1,238 @@
+/* ==========================================================
+   1. TOKENS — identidade Palazzo Imóveis
+   ========================================================== */
+:root{
+  /* cores da marca */
+  --vinho-900:#4F1010;
+  --vinho-700:#6E1A1A;   /* bordô do logo */
+  --vinho-500:#8A4548;   /* ponta clara do degradê */
+  --dourado:#A68A56;     /* anel e slogan */
+  --dourado-claro:#C9B185;
+  --areia:#E9DFCB;
+  --marfim:#FAF7F2;
+  --carvao:#2B1F1F;
+  --branco:#fff;
+
+  /* papéis */
+  --bg:var(--marfim);
+  --bg-alt:#F2EBDF;
+  --texto:var(--carvao);
+  --texto-suave:#5F5252;
+  --linha:rgba(110,26,26,.16);
+  --degrade-marca:linear-gradient(135deg,var(--vinho-700) 0%,var(--vinho-500) 100%);
+
+  /* tipografia */
+  --f-display:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --f-texto:"Ubuntu",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --t-sm:.875rem; --t-base:1rem; --t-lg:1.125rem;
+  --t-h3:clamp(1.25rem,1.1rem + .6vw,1.5rem);
+  --t-h2:clamp(1.9rem,1.4rem + 2vw,2.8rem);
+  --t-h1:clamp(2.6rem,1.6rem + 4.5vw,4.8rem);
+
+  /* layout */
+  --largura:1160px;
+  --gutter:clamp(1.25rem,4vw,2.5rem);
+  --secao:clamp(4rem,8vw,7rem);
+  --raio:4px;
+  --raio-g:18px;
+  --sombra:0 18px 40px -22px rgba(79,16,16,.45);
+}
+
+/* ==========================================================
+   2. BASE
+   ========================================================== */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{margin:0;font-family:var(--f-texto);font-weight:300;font-size:var(--t-base);line-height:1.65;color:var(--texto);background:var(--bg);-webkit-font-smoothing:antialiased}
+img,video,svg{display:block;max-width:100%}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;line-height:1.08;margin:0 0 .6em;letter-spacing:-.01em}
+h1{font-size:var(--t-h1)}
+h2{font-size:var(--t-h2)}
+h3{font-size:var(--t-h3);line-height:1.2}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--dourado);outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:1rem;top:-4rem;background:var(--branco);padding:.5rem 1rem;z-index:100}
+.skip:focus{top:1rem}
+
+/* ==========================================================
+   3. UTILITÁRIOS DE LAYOUT
+   ========================================================== */
+.container{width:min(100% - 2*var(--gutter),var(--largura));margin-inline:auto}
+.secao{padding-block:var(--secao)}
+.secao--alt{background:var(--bg-alt)}
+.secao--vinho{background:var(--degrade-marca);color:var(--branco)}
+.secao__titulo{max-width:34rem;margin-bottom:clamp(2rem,4vw,3.5rem)}
+.secao__titulo p{color:var(--texto-suave)}
+.secao--vinho .secao__titulo p{color:var(--areia)}
+
+/* ==========================================================
+   4. BOTÕES
+   ========================================================== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.85rem 1.6rem;border-radius:999px;border:1px solid transparent;font:400 var(--t-base)/1 var(--f-texto);text-decoration:none;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn--ouro{background:var(--dourado);color:var(--vinho-900);font-weight:500}
+.btn--ouro:hover{background:var(--dourado-claro)}
+.btn--vinho{background:var(--vinho-700);color:var(--branco)}
+.btn--vinho:hover{background:var(--vinho-900)}
+.btn--contorno{border-color:currentColor;color:inherit}
+.btn--contorno:hover{background:rgba(255,255,255,.1)}
+.btn--sm{padding:.6rem 1.2rem;font-size:var(--t-sm)}
+
+/* ==========================================================
+   5. ESPAÇOS DE MÍDIA — troque o placeholder por <img> ou <video>
+   Proporções: .media--4x3 | --16x10 | --16x9 | --4x5
+   Foco da imagem: style="--pos: 50% 30%"
+   ========================================================== */
+.media{position:relative;overflow:hidden;background:
+  repeating-linear-gradient(45deg,rgba(166,138,86,.12) 0 12px,transparent 12px 24px),var(--areia);
+  border-radius:var(--raio);aspect-ratio:4/3}
+.media--4x3{aspect-ratio:4/3}
+.media--16x10{aspect-ratio:16/10}
+.media--16x9{aspect-ratio:16/9}
+.media--4x5{aspect-ratio:4/5}
+.media > img,.media > video,.media > picture,.media > picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,center)}
+.media__aviso{position:absolute;inset:0;display:grid;place-content:center;gap:.25rem;text-align:center;padding:1rem;font-size:var(--t-sm);color:var(--vinho-700)}
+.media__aviso strong{font-weight:500}
+.media > img ~ .media__aviso,.media > video ~ .media__aviso{display:none}
+/* camada de contraste opcional para texto sobre mídia */
+.media--escuro::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(79,16,16,.65),transparent 55%);pointer-events:none}
+
+/* ==========================================================
+   6. AVISO CONCEITUAL + HEADER
+   ========================================================== */
+.aviso{background:var(--vinho-900);color:var(--areia);font-size:var(--t-sm);text-align:center;padding:.5rem var(--gutter)}
+.header{position:sticky;top:0;z-index:50;margin-bottom:-4.5rem;color:var(--branco);background:transparent;transition:background .3s}
+.header.is-solid{background:var(--vinho-700);box-shadow:0 1px 0 rgba(201,177,133,.25)}
+.header:not(.is-solid) .logo,.header:not(.is-solid) .nav a:not(.btn){color:var(--branco);text-shadow:0 1px 12px rgba(0,0,0,.65),0 1px 2px rgba(0,0,0,.5)}
+.header__linha{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;min-height:4.5rem}
+.logo{display:inline-flex;align-items:center;gap:.7rem;text-decoration:none;font-weight:500;font-size:1.35rem;letter-spacing:-.01em}
+.logo svg{width:2.1rem;height:2.1rem;flex:none}
+.nav{display:flex;align-items:center;gap:2rem}
+.nav a{text-decoration:none;font-size:var(--t-sm);color:var(--areia);transition:color .2s}
+.nav a:hover{color:var(--branco)}
+.nav .btn{color:var(--vinho-900)}
+@media (max-width:760px){.nav a:not(.btn){display:none}}
+
+/* 7. HERO — vídeo em tela cheia */
+.hero{position:relative;isolation:isolate;min-height:max(100svh,640px);display:grid;place-items:center;text-align:center;color:var(--branco);background:var(--vinho-900);overflow:hidden;padding:7rem var(--gutter) 3rem}
+.hero__video{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:var(--pos,center 60%)}
+.hero__conteudo{width:min(100%,60rem);display:grid;justify-items:center;gap:1.4rem}
+.hero__selo{padding:.35rem .9rem;border:1px solid rgba(201,177,133,.6);border-radius:999px;font-size:var(--t-sm);color:var(--areia);backdrop-filter:blur(4px)}
+.hero h1{max-width:22ch;font-size:clamp(2.1rem,1.3rem + 3.4vw,3.8rem);margin:0;text-shadow:0 2px 24px rgba(0,0,0,.6),0 1px 3px rgba(0,0,0,.45)}
+.hero__sub{font-size:var(--t-lg);color:var(--branco);max-width:48ch;margin:0;text-shadow:0 1px 14px rgba(0,0,0,.65),0 1px 2px rgba(0,0,0,.5)}
+.hero__slogan{text-shadow:0 1px 12px rgba(0,0,0,.7);color:var(--dourado-claro);letter-spacing:.28em;font-size:var(--t-sm);margin:.5rem 0 0;text-transform:uppercase}
+.busca{display:flex;flex-wrap:wrap;gap:.6rem;width:100%;max-width:52rem;margin-top:1rem;padding:.7rem;background:rgba(250,247,242,.94);border-radius:14px;box-shadow:var(--sombra);color:var(--texto)}
+.busca select,.busca input{flex:1 1 9rem;min-width:0;font:inherit;font-size:var(--t-sm);font-weight:400;padding:.8rem .9rem;border:1px solid #cfc3b0;border-radius:8px;background:var(--branco);color:inherit}
+.busca .btn{flex:0 0 auto;border-radius:8px}
+.hero__acoes{display:flex;flex-wrap:wrap;justify-content:center;gap:.9rem}
+@media (prefers-reduced-motion:reduce){.hero__video{display:none}}
+
+/* ==========================================================
+   8. FAIXA DE CONFIANÇA
+   ========================================================== */
+.confianca{background:var(--branco);border-bottom:1px solid var(--linha)}
+.confianca__lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.confianca__lista li{padding:2rem 1.5rem;border-left:1px solid var(--linha)}
+.confianca__lista li:first-child{border-left:0;padding-left:0}
+.confianca__lista h3{font-family:var(--f-texto);font-weight:500;font-size:var(--t-base);color:var(--vinho-700);margin-bottom:.3rem}
+.confianca__lista p{font-size:var(--t-sm);color:var(--texto-suave);margin:0}
+@media (max-width:900px){
+  .confianca__lista{grid-template-columns:1fr 1fr}
+  .confianca__lista li:nth-child(odd){border-left:0;padding-left:0}
+}
+@media (max-width:520px){.confianca__lista{grid-template-columns:1fr}.confianca__lista li{border-left:0;padding-left:0;border-top:1px solid var(--linha)}.confianca__lista li:first-child{border-top:0}}
+
+/* ==========================================================
+   9. VITRINE (filtros em CSS puro com :has())
+   ========================================================== */
+.filtros{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:2rem}
+.filtros input{position:absolute;opacity:0;pointer-events:none}
+.filtros label{padding:.5rem 1.1rem;border:1px solid var(--linha);border-radius:999px;font-size:var(--t-sm);cursor:pointer;background:var(--branco);transition:background .2s,color .2s}
+.filtros input:checked + label{background:var(--vinho-700);color:var(--branco);border-color:var(--vinho-700)}
+.filtros input:focus-visible + label{outline:2px solid var(--dourado);outline-offset:3px}
+
+.vitrine__grade{display:grid;grid-template-columns:repeat(3,1fr);gap:1.75rem}
+.vitrine:has(#f-comprar:checked) .card:not([data-tipo~="comprar"]),
+.vitrine:has(#f-alugar:checked) .card:not([data-tipo~="alugar"]),
+.vitrine:has(#f-destaque:checked) .card:not([data-tipo~="destaque"]){display:none}
+
+.card{background:var(--branco);border:1px solid var(--linha);border-radius:var(--raio);overflow:hidden;display:flex;flex-direction:column}
+.card__corpo{padding:1.4rem 1.4rem 1.6rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+.card__tag{align-self:flex-start;font-size:.78rem;padding:.2rem .7rem;border-radius:999px;background:var(--areia);color:var(--vinho-700);font-weight:500}
+.card h3{margin:.4rem 0 0}
+.card__local{font-size:var(--t-sm);color:var(--texto-suave);margin:0}
+.card__dados{display:flex;gap:1.1rem;list-style:none;padding:.9rem 0 0;margin:.6rem 0 0;border-top:1px solid var(--linha);font-size:var(--t-sm);color:var(--texto-suave)}
+.card__link{margin-top:auto;padding-top:1rem;color:var(--vinho-700);font-weight:500;font-size:var(--t-sm)}
+@media (max-width:980px){.vitrine__grade{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.vitrine__grade{grid-template-columns:1fr}}
+
+/* cards: texto sobre a foto, elevação e zoom suave ao passar o mouse */
+.card{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto auto;align-content:start;box-shadow:0 2px 10px -6px rgba(79,16,16,.25);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.card:hover,.card:focus-within{transform:translateY(-6px);box-shadow:0 28px 46px -22px rgba(79,16,16,.6)}
+.card__corpo{display:contents}
+.card > .media{grid-area:1/1/2/-1;border-radius:0}
+.card .media::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(20,8,8,.6),transparent 38%,transparent 55%,rgba(20,8,8,.7))}
+.card .media > img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.card:hover .media > img,.card:focus-within .media > img{transform:scale(1.07)}
+.card h3,.card__local{position:relative;z-index:2;grid-column:1/-1;grid-row:1;margin:0;padding:0 1.2rem;color:var(--branco);pointer-events:none;text-shadow:0 1px 14px rgba(0,0,0,.6),0 1px 2px rgba(0,0,0,.4)}
+.card h3{align-self:start;padding-top:1.1rem;font-size:1.6rem}
+.card__local{align-self:end;padding-bottom:1.1rem;font-size:var(--t-sm)}
+.card__tag{grid-row:2;grid-column:1;align-self:center;justify-self:start;margin:1rem 0 0 1.2rem}
+.card__link{grid-row:2;grid-column:2;align-self:center;margin:1rem 1.2rem 0 0;padding-top:0}
+.card__dados{grid-row:3;grid-column:1/-1;margin:.9rem 1.2rem 1.2rem;padding-top:.8rem}
+.demo{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center;margin-top:clamp(3rem,6vw,5rem)}
+.demo .media{box-shadow:var(--sombra)}
+@media (max-width:860px){.demo{grid-template-columns:1fr}}
+
+/* ==========================================================
+   10. COMO FUNCIONA (sequência real: 4 etapas)
+   ========================================================== */
+.etapas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;counter-reset:etapa}
+.etapas li{counter-increment:etapa;border-top:1px solid var(--dourado);padding-top:1.4rem}
+.etapas li::before{content:counter(etapa);font-family:var(--f-display);font-size:2.4rem;line-height:1;color:var(--dourado-claro);display:block;margin-bottom:.8rem}
+.etapas h3{color:var(--branco)}
+.etapas p{color:var(--areia);font-size:var(--t-sm);margin:0}
+@media (max-width:900px){.etapas{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.etapas{grid-template-columns:1fr}}
+
+/* ==========================================================
+   11. SEGURANÇA + DEPOIMENTOS
+   ========================================================== */
+.seguranca__grade{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(2rem,5vw,5rem);align-items:start}
+.seguranca__lista{list-style:none;margin:0;padding:0;display:grid;gap:1.4rem}
+.seguranca__lista li{padding-left:1.4rem;border-left:2px solid var(--dourado)}
+.seguranca__lista h3{font-family:var(--f-texto);font-weight:500;font-size:var(--t-base);margin-bottom:.2rem}
+.seguranca__lista p{font-size:var(--t-sm);color:var(--texto-suave);margin:0}
+.depoimentos{display:grid;gap:1.25rem}
+.depo{margin:0;padding:1.6rem;background:var(--branco);border:1px solid var(--linha);border-radius:var(--raio)}
+.depo blockquote{margin:0 0 1rem;font-family:var(--f-display);font-size:1.25rem;line-height:1.4;font-weight:500}
+.depo figcaption{font-size:var(--t-sm);color:var(--texto-suave)}
+.depo figcaption strong{color:var(--vinho-700);font-weight:500}
+.nota{font-size:var(--t-sm);color:var(--texto-suave);margin-top:1.25rem}
+@media (max-width:860px){.seguranca__grade{grid-template-columns:1fr}}
+
+/* ==========================================================
+   12. CONTATO + RODAPÉ
+   ========================================================== */
+.contato__grade{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:start}
+.form{display:grid;gap:1rem;background:var(--branco);color:var(--texto);padding:clamp(1.4rem,3vw,2.2rem);border-radius:var(--raio-g);box-shadow:var(--sombra)}
+.campo{display:grid;gap:.35rem}
+.campo label{font-size:var(--t-sm);font-weight:400}
+.campo input,.campo select,.campo textarea{width:100%;font:inherit;font-weight:300;padding:.75rem .9rem;border:1px solid #cfc3b0;border-radius:var(--raio);background:var(--marfim);color:inherit}
+.campo textarea{min-height:6rem;resize:vertical}
+.campo input:focus,.campo select:focus,.campo textarea:focus{outline:2px solid var(--dourado);border-color:var(--dourado)}
+.form .btn{justify-self:start}
+.ou{color:var(--areia);font-size:var(--t-sm);margin-top:1.5rem}
+@media (max-width:860px){.contato__grade{grid-template-columns:1fr}}
+
+.rodape{background:var(--vinho-900);color:var(--areia);padding-block:3rem 2rem;font-size:var(--t-sm)}
+.rodape__grade{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2rem;padding-bottom:2rem;border-bottom:1px solid rgba(201,177,133,.25)}
+.rodape .logo{color:var(--branco)}
+.rodape ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.rodape a{text-decoration:none}
+.rodape a:hover{color:var(--branco)}
+.rodape__legal{padding-top:1.5rem;display:grid;gap:.5rem;color:var(--dourado-claro)}
+.rodape__legal p{margin:0;max-width:none}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

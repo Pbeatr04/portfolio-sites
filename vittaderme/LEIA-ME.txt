@@ -1,0 +1,26 @@
+VITTADERME ESTÉTICA - LANDING PAGE DE DEMONSTRAÇÃO (clínica fictícia)
+=====================================================================
+
+COMO ABRIR
+Dois cliques em index.html. As fontes vêm do Google Fonts (precisa de internet).
+
+ESTRUTURA
+index.html            -> textos e seções
+css/style.css         -> cores (no topo, em :root), fontes e layout
+js/script.js          -> formulário e botão do WhatsApp
+images/logo.png       -> logo horizontal (fundo transparente)
+images/logo-light.png -> logo clara para fundos escuros (rodapé)
+images/sala.jpg       -> foto da sala de atendimento (seção "Você se olha no espelho...")
+images/entrada.jpg    -> foto da entrada da clínica (seção "Prazer, somos a Vittaderme")
+images/simbolo.png    -> símbolo (favicon e detalhe)
+images/hero-poster.jpg-> foto de reserva do vídeo do topo
+videos/hero.mp4       -> vídeo de fundo do topo (troque mantendo o nome; sem áudio, ~10 s, até 3 MB)
+images/galeria1-3.jpg -> recortes da fachada (seção "Venha nos conhecer")
+
+TROCAR
+1) WhatsApp: js/script.js -> var WA="5592900000000";  (55 + DDD + número)
+2) Números (4,9 / 95% / +5.000) e depoimento: index.html (são exemplos fictícios).
+3) Fotos de resultados (images/res1-4.jpg) e tratamentos (images/trat1-6.jpg): são recortes das imagens/vídeos da demonstração.
+   Troque os arquivos mantendo os nomes (resultados: 660x726 px; tratamentos: 640x640 px). Em uma clínica real, use fotos reais de antes e depois, com autorização.
+4) Vídeo do depoimento: videos/depoimento.mp4 (hoje é um close de rosto, sem fala). Troque mantendo o nome; se tiver áudio/fala real, adicione "controls" na tag <video class="tv"> e remova "autoplay muted loop".
+5) Faixa "Página de demonstração": remova a <div class="demo"> do index.html ao usar em um cliente real.

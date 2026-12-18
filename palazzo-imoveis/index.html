@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palazzo Imóveis — A arte de viver bem</title>
+<meta name="description" content="Projeto conceitual: landing page da Palazzo Imóveis, imobiliária fictícia com curadoria de imóveis, segurança documental e atendimento acompanhado.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Ubuntu:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+
+<!-- AVISO CONCEITUAL -->
+<div class="aviso">Demonstração de layout — marca, dados, preços e contatos são ilustrativos.</div>
+
+<!-- 1. HEADER -->
+<header class="header">
+  <div class="container header__linha">
+    <a class="logo" href="#topo" aria-label="Palazzo Imóveis, página inicial">
+      <!-- Para usar o arquivo do logo: <img src="logo-palazzo.png" alt="Palazzo Imóveis" height="40"> -->
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#A68A56" stroke-width=".8"/><circle cx="20" cy="20" r="14" fill="none" stroke="#A68A56" stroke-width="3.2"/></svg>
+      Palazzo Imóveis
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#curadoria">Curadoria</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#seguranca">Segurança</a>
+      <a href="#contato">Contato</a>
+      <a class="btn btn--ouro btn--sm" href="#contato">Agendar atendimento</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+
+<!-- 2. HERO (vídeo em tela cheia) -->
+<section class="hero" id="topo">
+  <!-- Para trocar o vídeo do hero, substitua videos/hero.mp4 e imagens/hero-poster.jpg mantendo os mesmos nomes -->
+  <video class="hero__video" autoplay muted loop playsinline preload="auto" aria-hidden="true" poster="imagens/hero-poster.jpg" src="videos/hero.mp4"></video>
+  <div class="hero__conteudo">
+    <span class="hero__selo">Projeto conceitual · CRECI 00000-J (demonstrativo)</span>
+    <h1>O imóvel certo, com acompanhamento e clareza em cada etapa</h1>
+    <p class="hero__sub">Compra, venda e locação residencial com imóveis selecionados e acompanhamento do primeiro contato à entrega das chaves.</p>
+    <form class="busca" action="#curadoria" role="search" aria-label="Buscar imóveis">
+      <select aria-label="Finalidade"><option>Comprar</option><option>Alugar</option></select>
+      <input type="text" aria-label="Bairro ou cidade" placeholder="Bairro ou cidade">
+      <select aria-label="Tipo de imóvel"><option>Todos os tipos</option><option>Apartamento</option><option>Casa</option><option>Cobertura</option></select>
+      <select aria-label="Faixa de preço"><option>Qualquer preço</option><option>Até R$ 500 mil</option><option>R$ 500 mil a R$ 1 mi</option><option>Acima de R$ 1 mi</option></select>
+      <button class="btn btn--ouro" type="submit">Buscar imóveis</button>
+    </form>
+    <div class="hero__acoes"><a class="btn btn--contorno" href="#contato">Falar com consultor</a></div>
+    <p class="hero__slogan">A arte de viver bem.</p>
+  </div>
+</section>
+
+<!-- 3. FAIXA DE CONFIANÇA -->
+<section class="confianca" aria-label="Pilares de confiança">
+  <div class="container">
+    <ul class="confianca__lista">
+      <li><h3>Credenciamento</h3><p>CRECI demonstrativo e atuação em conformidade com as regras do setor.</p></li>
+      <li><h3>Análise jurídica</h3><p>Matrícula e certidões revisadas antes de qualquer assinatura.</p></li>
+      <li><h3>Acompanhamento</h3><p>Um consultor a seu lado, do primeiro contato à entrega das chaves.</p></li>
+      <li><h3>Negociação transparente</h3><p>Valores, taxas e condições explicados desde o início.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 4. VITRINE + DEMONSTRAÇÃO -->
+<section class="secao vitrine" id="curadoria">
+  <div class="container">
+    <div class="secao__titulo">
+      <h2>Imóveis escolhidos com critério</h2>
+      <p>Cada imóvel passa por visita técnica e checagem documental antes de chegar à vitrine.</p>
+    </div>
+
+    <div class="filtros" role="radiogroup" aria-label="Filtrar imóveis">
+      <input type="radio" name="filtro" id="f-todos" checked><label for="f-todos">Todos</label>
+      <input type="radio" name="filtro" id="f-destaque"><label for="f-destaque">Em destaque</label>
+      <input type="radio" name="filtro" id="f-comprar"><label for="f-comprar">Para comprar</label>
+      <input type="radio" name="filtro" id="f-alugar"><label for="f-alugar">Para locação</label>
+    </div>
+
+    <div class="vitrine__grade">
+      <!-- CARD (copie este bloco para adicionar imóveis) -->
+      <article class="card" data-tipo="destaque comprar">
+        <div class="media media--4x3">
+          <img src="imagens/imovel-1.jpg" alt="Sala de estar ampla com sofás de couro, poltronas estampadas e vista para a piscina iluminada" style="--pos:50% 55%">
+        </div>
+        <div class="card__corpo">
+          <span class="card__tag">À venda · Destaque</span>
+          <h3>Apartamento com varanda gourmet</h3>
+          <p class="card__local">Bairro exemplo, Cidade</p>
+          <ul class="card__dados"><li>148 m²</li><li>3 quartos</li><li>2 vagas</li></ul>
+          <a class="card__link" href="#contato">Ver detalhes</a>
+        </div>
+      </article>
+
+      <article class="card" data-tipo="comprar">
+        <div class="media media--4x3">
+          <img src="imagens/imovel-2.jpg" alt="Rua interna de condomínio fechado com casas de dois andares, gramado central e coqueiros" style="--pos:50% 55%">
+        </div>
+        <div class="card__corpo">
+          <span class="card__tag">À venda</span>
+          <h3>Casa em condomínio fechado</h3>
+          <p class="card__local">Bairro exemplo, Cidade</p>
+          <ul class="card__dados"><li>320 m²</li><li>4 suítes</li><li>4 vagas</li></ul>
+          <a class="card__link" href="#contato">Ver detalhes</a>
+        </div>
+      </article>
+
+      <article class="card" data-tipo="alugar destaque">
+        <div class="media media--4x3">
+          <img src="imagens/imovel-3.jpg" alt="Piscina na área de lazer da cobertura, com deck de madeira e pergolado de telhado cerâmico" style="--pos:50% 40%">
+        </div>
+        <div class="card__corpo">
+          <span class="card__tag">Locação · Destaque</span>
+          <h3>Cobertura duplex mobiliada</h3>
+          <p class="card__local">Bairro exemplo, Cidade</p>
+          <ul class="card__dados"><li>210 m²</li><li>3 quartos</li><li>3 vagas</li></ul>
+          <a class="card__link" href="#contato">Ver detalhes</a>
+        </div>
+      </article>
+    </div>
+
+    <!-- DEMONSTRAÇÃO EM VÍDEO / CAPTURA DE TELA -->
+    <div class="demo">
+      <div class="media media--16x9">
+        <video autoplay muted loop playsinline controls preload="auto" aria-label="Vídeo de demonstração" poster="imagens/demo-poster.jpg" src="videos/demo.mp4"></video>
+      </div>
+      <div>
+        <h3>Veja como a apresentação funciona</h3>
+        <p>Legenda curta explicando o que o visitante vê no vídeo: o percurso do imóvel, o fluxo do site ou o atendimento.</p>
+        <a class="btn btn--vinho" href="#contato">Agendar visita</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. COMO FUNCIONA -->
+<section class="secao secao--vinho" id="como-funciona">
+  <div class="container">
+    <div class="secao__titulo">
+      <h2>Um processo simples, do início às chaves</h2>
+      <p>Quatro etapas claras, com um consultor responsável por cada uma.</p>
+    </div>
+    <ol class="etapas">
+      <li><h3>Curadoria e escuta</h3><p>Entendemos seu perfil, o investimento previsto ou a necessidade de moradia.</p></li>
+      <li><h3>Visitas e triagem</h3><p>Selecionamos poucas opções e checamos a documentação antes da visita.</p></li>
+      <li><h3>Proposta e contrato</h3><p>Negociação clara, com taxas e condições explicadas e segurança jurídica.</p></li>
+      <li><h3>Chaves e pós-atendimento</h3><p>Acompanhamos a entrega e continuamos disponíveis depois do fechamento.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 6. SEGURANÇA + DEPOIMENTOS -->
+<section class="secao" id="seguranca">
+  <div class="container seguranca__grade">
+    <div>
+      <div class="secao__titulo" style="margin-bottom:2rem">
+        <h2>Sem letras miúdas</h2>
+        <p>Respondemos às dúvidas mais comuns antes de você pedir contato.</p>
+      </div>
+      <ul class="seguranca__lista">
+        <li><h3>Comissão e taxa de administração</h3><p>Percentuais e momento de cobrança informados por escrito na proposta.</p></li>
+        <li><h3>Matrícula e certidões</h3><p>Análise documental feita antes da assinatura, com resumo em linguagem simples.</p></li>
+        <li><h3>Regras do contrato</h3><p>Prazos, reajustes e multas explicados item a item.</p></li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="depoimentos">
+        <figure class="depo">
+          <blockquote>“Depoimento ilustrativo sobre uma compra acompanhada com clareza em cada etapa.”</blockquote>
+          <figcaption><strong>Nome exemplo</strong> · Compra · Contexto e resultado do atendimento</figcaption>
+        </figure>
+        <figure class="depo">
+          <blockquote>“Depoimento ilustrativo sobre uma locação resolvida com rapidez e segurança.”</blockquote>
+          <figcaption><strong>Nome exemplo</strong> · Locação · Contexto e resultado do atendimento</figcaption>
+        </figure>
+      </div>
+      <p class="nota">Depoimentos fictícios, criados apenas para demonstrar o layout.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7. CTA FINAL + FORMULÁRIO -->
+<section class="secao secao--vinho" id="contato">
+  <div class="container contato__grade">
+    <div>
+      <h2>Pronto para encontrar o seu próximo espaço com tranquilidade?</h2>
+      <p style="color:var(--areia)">Conte o que você procura. Um consultor responde com opções selecionadas para o seu perfil.</p>
+      <p class="ou">Prefere conversar agora? <a href="https://wa.me/5500000000000" style="color:var(--dourado-claro)">Chamar no WhatsApp</a> (número demonstrativo)</p>
+    </div>
+
+    <form class="form" action="#" method="post">
+      <div class="campo"><label for="nome">Nome</label><input id="nome" name="nome" type="text" autocomplete="name" required></div>
+      <div class="campo"><label for="contato-info">WhatsApp ou e-mail</label><input id="contato-info" name="contato" type="text" required></div>
+      <div class="campo">
+        <label for="objetivo">O que você procura?</label>
+        <select id="objetivo" name="objetivo">
+          <option>Comprar um imóvel</option>
+          <option>Vender um imóvel</option>
+          <option>Alugar um imóvel</option>
+          <option>Anunciar para locação</option>
+        </select>
+      </div>
+      <div class="campo"><label for="msg">Mensagem (opcional)</label><textarea id="msg" name="mensagem"></textarea></div>
+      <button class="btn btn--vinho" type="submit">Enviar mensagem</button>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- RODAPÉ -->
+<footer class="rodape">
+  <div class="container">
+    <div class="rodape__grade">
+      <div>
+        <a class="logo" href="#topo">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#A68A56" stroke-width=".8"/><circle cx="20" cy="20" r="14" fill="none" stroke="#A68A56" stroke-width="3.2"/></svg>
+          Palazzo Imóveis
+        </a>
+        <p style="margin-top:.8rem">A arte de viver bem.</p>
+      </div>
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="#curadoria">Curadoria</a></li>
+          <li><a href="#como-funciona">Como funciona</a></li>
+          <li><a href="#seguranca">Segurança</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+      <address style="font-style:normal">
+        Rua Exemplo, 000 · Cidade, UF<br>
+        contato@palazzo-exemplo.com<br>
+        (00) 00000-0000
+      </address>
+    </div>
+    <div class="rodape__legal">
+      <p>Projeto fictício e conceitual, sem vínculo com qualquer imobiliária real. CRECI e demais dados são demonstrativos.</p>
+      <p>© 2026 Palazzo Imóveis. Todos os direitos reservados ao projeto de demonstração.</p>
+    </div>
+  </div>
+</footer>
+<script src="js/main.js" defer></script>
+</body>
+</html>

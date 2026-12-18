@@ -1,0 +1,12 @@
+Palazzo Imóveis — projeto conceitual (landing page)
+
+Como abrir: dê dois cliques em index.html (precisa de internet apenas para carregar as fontes do Google).
+
+Estrutura
+  index.html          página
+  css/style.css       estilos e variáveis de cor (no topo, em :root)
+  js/main.js          menu que ganha fundo ao rolar
+  imagens/            fotos dos imóveis (imovel-1.jpg a imovel-3.jpg) e posters dos vídeos
+  videos/             hero.mp4 (topo da página) e demo.mp4 (demonstração)
+
+Para trocar uma mídia, substitua o arquivo mantendo o mesmo nome.
