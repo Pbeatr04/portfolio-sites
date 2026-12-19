@@ -70,7 +70,16 @@ header {
 }
 
 .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
   font: 700 1.15rem var(--titulo);
+}
+
+.logo img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
 }
 
 .header-actions {
@@ -549,7 +558,8 @@ h2 b {
   scroll-snap-align: start;
 }
 
-.proj:hover {
+.proj:hover,
+.proj.is-active {
   border-color: var(--realce);
   box-shadow:
     0 0 0 1px var(--realce),
@@ -686,25 +696,87 @@ h2 b {
   color: var(--muted);
 }
 
+/* SOBRE MIM */
+.sobre-grid {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  align-items: start;
+  gap: 1.6rem;
+  max-width: 820px;
+  margin: 2.5rem auto 0;
+}
+
+.sobre-foto {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+}
+
+.sobre-texto {
+  min-height: 275px;
+  display: flex;
+  align-items: center;
+}
+
+.sobre-extras {
+  grid-column: 1 / -1;
+  margin-top: 0.2rem;
+}
+
+.sobre-texto p {
+  margin-top: 0;
+  color: var(--muted);
+}
+
+.sobre-extras > h3,
+.sobre-ia h3 {
+  margin: 1.25rem 0 0.6rem;
+  font: 600 1.05rem var(--titulo);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.chips span {
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  color: #cdbdff;
+  font-size: 0.86rem;
+}
+
+.sobre-ia {
+  margin-top: 1.25rem;
+  padding: 1rem 1.1rem;
+  border-left: 3px solid var(--roxo);
+  border-radius: 0 12px 12px 0;
+  background: rgba(139, 92, 246, 0.08);
+}
+
+.sobre-ia p {
+  margin-bottom: 0;
+}
+
 /* COMO FUNCIONA */
 .passos {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 1rem;
   margin-top: 2.5rem;
 }
 
 .passo {
-  grid-column: span 2;
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 14px;
   padding: 1.3rem;
   transition: 0.3s;
-}
-
-.passo:nth-child(n + 4) {
-  grid-column: span 3;
 }
 
 .passo:hover {
@@ -845,6 +917,11 @@ details p {
   color: var(--muted);
 }
 
+.faq ul {
+  margin: 0 0 1rem 1.2rem;
+  color: var(--muted);
+}
+
 footer {
   padding: 2rem 1.25rem 5rem;
   border-top: 1px solid var(--line);
@@ -900,14 +977,22 @@ footer {
     grid-template-columns: 1fr;
   }
 
+  .sobre-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sobre-foto {
+    max-width: 280px;
+  }
+
+  .sobre-texto {
+    min-height: 0;
+  }
+
   .proj {
     flex-basis: 58%;
   }
 
-  .passo,
-  .passo:nth-child(n + 4) {
-    grid-column: auto;
-  }
 
   .hero > .wrap {
     padding-top: 9rem;
